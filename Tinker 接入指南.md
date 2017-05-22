@@ -9,7 +9,7 @@ gradle是推荐的接入方式，在gradle插件`tinker-patch-gradle-plugin`中�
 ```gradle
 buildscript {
     dependencies {
-        classpath ('com.tencent.tinker:tinker-patch-gradle-plugin:1.7.9')
+        classpath ('com.tencent.tinker:tinker-patch-gradle-plugin:1.7.10')
     }
 }
 ```
@@ -19,9 +19,9 @@ buildscript {
 ```gradle
 dependencies {
 	//可选，用于生成application类 
-	provided('com.tencent.tinker:tinker-android-anno:1.7.9')
+	provided('com.tencent.tinker:tinker-android-anno:1.7.10')
     //tinker的核心库
-    compile('com.tencent.tinker:tinker-android-lib:1.7.9') 
+    compile('com.tencent.tinker:tinker-android-lib:1.7.10') 
 }
 ...
 ...
@@ -37,6 +37,8 @@ apply plugin: 'com.tencent.tinker.patch'
 | `tinkerPatch`       |            | 全局信息相关的配置项         |
 | tinkerEnable            | true  | 是否打开tinker的功能。 |
 | oldApk            | null  | 基准apk包的路径，必须输入，否则会报错。 |
+| newApk            | null  | 选填，用于编译补丁apk路径。如果路径合法，即不再编译新的安装包，使用oldApk与newApk直接编译。 |
+| outputFolder        null  | 选填，设置编译输出路径。默认在`build/outputs/tinkerPatch`中|
 | ignoreWarning     | false | 如果出现以下的情况，并且ignoreWarning为false，我们将中断编译。因为这些情况可能会导致编译出来的patch包带来风险：<br> 1. minSdkVersion小于14，但是`dexMode`的值为"raw";<br> 2. 新编译的安装包出现新增的四大组件(Activity, BroadcastReceiver...)；<br> 3. 定义在dex.loader用于加载补丁的类不在main dex中;<br> 4. 定义在dex.loader用于加载补丁的类出现修改；<br> 5. resources.arsc改变，但没有使用applyResourceMapping编译。|
 | useSign            | true |在运行过程中，我们需要验证基准apk包与补丁包的签名是否一致，我们是否需要为你签名。|
 | `buildConfig`        |  | 编译相关的配置项   |     
