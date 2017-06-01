@@ -82,3 +82,5 @@ Tinker经过几次全量上线，也发现了一些热补丁的问题。有以�
 7. [Tinker MDCC会议 slide](https://github.com/WeMobileDev/article/blob/master/final-%E5%BE%AE%E4%BF%A1%E7%83%AD%E8%A1%A5%E4%B8%81%E5%AE%9E%E8%B7%B5%E6%BC%94%E8%BF%9B%E4%B9%8B%E8%B7%AF-v2016-9-24.pdf)  
 
 8. [DexDiff格式查看工具](https://github.com/LaurenceYang/tinker-dex-dump) 
+
+9. [Tinker：技术的初心与坚持](https://github.com/WeMobileDev/article/blob/master/Tinker%EF%BC%9A%E6%8A%80%E6%9C%AF%E7%9A%84%E5%88%9D%E5%BF%83%E4%B8%8E%E5%9D%9A%E6%8C%81.md)
