@@ -40,6 +40,7 @@ public static void onReceiveUpgradePatch(Context context, String patchLocation) 
 ```
 ### Library库的加载
 ####不使用Hack的方式
+
 更新的Library库文件我们帮你保存在tinker下面的子目录下，但是我们并没有为你区分abi(部分手机判断不准确)。所以若想加载最新的库，你有两种方法，第一个是直接尝试去Tinker更新的库文件中加载，第二个参数是库文件相对安装包的路径。
 
 ```java
@@ -67,6 +68,7 @@ TinkerApplicationHelper.loadArmV7Library(tinkerApplicationLike, "libstlport_shar
 若想对第三方代码的库文件更新，可先使用TinkerLoadLibrary.load\*Library对第三方库做提前的加载！更多使用方法可参考[MainActivity.java](https://github.com/Tencent/tinker/blob/master/tinker-sample-android/app/src/main/java/tinker/sample/android/app/MainActivity.java)。
 
 ####使用Hack的方式
+
 以上使用方式似乎并不能做到开发者透明，这是因为我们想尽量少的去hook系统框架减少兼容性的问题。Tinker也提供了一键反射Library Path的方式供大家选择：
 
 ```java
