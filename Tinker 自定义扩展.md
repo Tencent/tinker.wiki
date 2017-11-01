@@ -22,7 +22,7 @@ Tinker 自定义扩展
 +public class SampleApplicationLike extends DefaultApplicationLike 
 ```
 
-**在1.7.6版本之前，我们需要手动同时将gradle的dex loader中的Application改为新的YourApplication。在1.7.6版本之后，tinker-build-plugin将会自动写入，我们无须手动填写。**
+**在1.7.6版本之前，我们需要手动同时将gradle的dex loader中的Application改为新的YourApplication。在1.7.6版本之后，tinker-build-plugin将会自动写入，我们无须手动填写。需要注意的是，若使用newApk或者命令行编译需要手动填写**
 
 ```xml
 dex {
@@ -230,6 +230,8 @@ public int patchCheck(String path)
 | ERROR_PATCH_RUNNING |-3    | 当前:patch补丁合成进程正在运行。|
 | ERROR_PATCH_INSERVICE | -4|不能在:patch补丁合成进程，发起补丁的合成请求。|
 | ERROR_PATCH_JIT | -5|补丁不支持 N 之前的 JIT 模式。|
+| ERROR_PATCH_ALREADY_APPLY | -6|补丁已经应用。|
+| ERROR_PATCH_RETRY_COUNT_LIMIT | -7| 补丁超过重试次数。|
 | 其他     | |在SamplePatchListener里面，我们还检查了当前Rom剩余空间，最大内存，是否是GooglePlay渠道等条件。| 
 
 ### 自定义AbstractResultService类

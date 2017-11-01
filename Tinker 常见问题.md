@@ -46,6 +46,8 @@ Tinker库中不能修改的类一共有26个，即com.tencent.tinker.loader.*类
 
 **注意，在1.7.6版本之前，我们需要手动将不能修改的类添加到tinkerPatch.dex.loader pattern中。对于1.7.6以后的版本会自动生成。**
 
+**但是若使用newApk或者命令行编译，需要手动添加Application类与loader类**
+
 ## 什么类需要放在主dex中？
 Tinker并不干涉你分包与多dex的加载逻辑，但是你需要确保以下几点：
 

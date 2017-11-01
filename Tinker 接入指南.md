@@ -9,7 +9,7 @@ gradle是推荐的接入方式，在gradle插件`tinker-patch-gradle-plugin`中�
 ```gradle
 buildscript {
     dependencies {
-        classpath ('com.tencent.tinker:tinker-patch-gradle-plugin:1.8.0')
+        classpath ('com.tencent.tinker:tinker-patch-gradle-plugin:1.9.0')
     }
 }
 ```
@@ -19,9 +19,9 @@ buildscript {
 ```gradle
 dependencies {
 	//可选，用于生成application类 
-	provided('com.tencent.tinker:tinker-android-anno:1.8.0')
+	provided('com.tencent.tinker:tinker-android-anno:1.9.0')
     //tinker的核心库
-    compile('com.tencent.tinker:tinker-android-lib:1.8.0') 
+    compile('com.tencent.tinker:tinker-android-lib:1.9.0') 
 }
 ...
 ...
@@ -47,10 +47,11 @@ apply plugin: 'com.tencent.tinker.patch'
 | tinkerId         | null  | 在运行过程中，我们需要验证基准apk包的tinkerId是否等于补丁包的tinkerId。这个是决定补丁包能运行在哪些基准包上面，一般来说我们可以使用git版本号、versionName等等。|     
 | keepDexApply         | false  | 如果我们有多个dex,编译补丁时可能会由于类的移动导致变更增多。若打开`keepDexApply`模式，补丁包将根据基准包的类分布来编译。|
 | isProtectedApp         | false  | 是否使用加固模式，仅仅将变更的类合成补丁。**注意，这种模式仅仅可以用于加固应用中。**|    
+| supportHotplugComponent(**added 1.9.0**)         | false  | 是否支持新增非export的Activity|    
 | `dex`               |   | dex相关的配置项 | 
 | dexMode            | jar  | 只能是'raw'或者'jar'。 <br>对于'raw'模式，我们将会保持输入dex的格式。<br>对于'jar'模式，我们将会把输入dex重新压缩封装到jar。如果你的minSdkVersion小于14，你必须选择‘jar’模式，而且它更省存储空间，但是验证md5时比'raw'模式耗时。默认我们并不会去校验md5,一般情况下选择jar模式即可。 | 
 | pattern            | []  | 需要处理dex路径，支持\*、?通配符，必须使用'/'分割。路径是相对安装包的，例如assets/...| 
-| loader             |  [] | 这一项非常重要，它定义了哪些类在加载补丁包的时候会用到。这些类是通过Tinker无法修改的类，也是一定要放在main dex的类。<br>这里需要定义的类有：<br> 1. 你自己定义的Application类；<br> 2. Tinker库中用于加载补丁包的部分类，即com.tencent.tinker.loader.\*； <br> 3. 如果你自定义了TinkerLoader，需要将它以及它引用的所有类也加入loader中；<br> 4. 其他一些你不希望被更改的类，例如Sample中的BaseBuildInfo类。**这里需要注意的是，这些类的直接引用类也需要加入到loader中。或者你需要将这个类变成非preverify。**<br>5. **使用1.7.6版本之后版本，参数1、2会自动填写。**| 
+| loader             |  [] | 这一项非常重要，它定义了哪些类在加载补丁包的时候会用到。这些类是通过Tinker无法修改的类，也是一定要放在main dex的类。<br>这里需要定义的类有：<br> 1. 你自己定义的Application类；<br> 2. Tinker库中用于加载补丁包的部分类，即com.tencent.tinker.loader.\*； <br> 3. 如果你自定义了TinkerLoader，需要将它以及它引用的所有类也加入loader中；<br> 4. 其他一些你不希望被更改的类，例如Sample中的BaseBuildInfo类。**这里需要注意的是，这些类的直接引用类也需要加入到loader中。或者你需要将这个类变成非preverify。**<br>5. **使用1.7.6版本之后的gradle版本，参数1、2会自动填写。若使用newApk或者命令行版本编译，1、2依然需要手动填写**| 
 | `lib`                |   | lib相关的配置项 | 
 | pattern            | [] | 需要处理lib路径，支持\*、?通配符，必须使用'/'分割。与dex.pattern一致, 路径是相对安装包的，例如assets/...| 
 | `res`                |   | res相关的配置项 | 
