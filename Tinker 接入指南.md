@@ -9,7 +9,7 @@ gradle是推荐的接入方式，在gradle插件`tinker-patch-gradle-plugin`中�
 ```gradle
 buildscript {
     dependencies {
-        classpath ('com.tencent.tinker:tinker-patch-gradle-plugin:1.9.0')
+        classpath ('com.tencent.tinker:tinker-patch-gradle-plugin:1.9.1')
     }
 }
 ```
@@ -19,9 +19,9 @@ buildscript {
 ```gradle
 dependencies {
 	//可选，用于生成application类 
-	provided('com.tencent.tinker:tinker-android-anno:1.9.0')
+	provided('com.tencent.tinker:tinker-android-anno:1.9.1')
     //tinker的核心库
-    compile('com.tencent.tinker:tinker-android-lib:1.9.0') 
+    compile('com.tencent.tinker:tinker-android-lib:1.9.1') 
 }
 ...
 ...
@@ -107,7 +107,6 @@ ext {
 | so_log.txt| 在编译补丁包过程关于lib的日志 | 
 | tinker_result| 最终在补丁包的内容，包括diff的dex、lib以及assets下面的meta文件 | 
 | resources_out.zip| 最终在手机上合成的全量资源apk，你可以在这里查看是否有文件遗漏 | 
-| resources_out_7z.zip| 根据7zip最终在手机上合成的全量资源apk | 
 | tempPatchedDexes| 在Dalvik与Art平台，最终在手机上合成的完整Dex，**我们可以在这里查看dex合成的产物。** | 
 
 **每次编译结束，我们都应该查看相关日志，清楚最终在补丁包中的文件。尤其是dex的补丁文件，即使是1k的dex补丁文件，也会带来合成时的时间损耗以及合成完整dex文件ROM空间体积这两部分影响！**
