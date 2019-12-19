@@ -150,7 +150,7 @@ tinker 1.7.8 可以通过 isProtectedApp 开启加固支持，这种模式仅仅
 2. 在art平台若要编译oat文件，需要将内联取消。
 
 ## Google Play版本是否可以有Tinker相关代码？
-由于Google Play的使用者协议，对于GP渠道我们不能使用Tinker动态更新代码，否则应用会被下架，**GP开发者账号也会被封禁 (2019年1月初开始执行）**。**因此在Google play版本，我们要注意屏蔽补丁的网络请求、合成及加载相关的操作。(除了在`ApplicationLike`类的`DefaultLifeCycle`注解里将 flag 设置为`ShareConstants.TINKER_DISABLE`外，App自身代码中下载补丁的代码保险起见也需要屏蔽）**
+由于 Google Play 政策限制，发布到 Google Play 上的版本必须在客户端上彻底屏蔽 Tinker 的热更新能力，请不要使用 Tinker，否则可能被检测到违规而导致警告、下架甚至封禁账号等后果。**(除了在`ApplicationLike`类的`DefaultLifeCycle`注解里将 flag 设置为`ShareConstants.TINKER_DISABLE`外，App自身代码中下载补丁的代码保险起见也需要屏蔽）**
 
 ## tinker与instant run的兼容问题？
 事实上，若编译时都使用assemble*, tinker与instant run是可以兼容的。但是不少用户基础包与补丁包混用两种模式导致补丁过大，所以tinker编译时禁用instant run，我们可以在设置中禁用instant run或使用assemble方式编译。
