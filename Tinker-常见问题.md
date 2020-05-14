@@ -223,11 +223,6 @@ Tinker没有使用parent classloader方案，而是使用Multidex插入dexPathLi
 
 **注意，如果想通过直接删除旧mapping文件的冲突项，需要注意删除类的内部类是否存在混淆冲突**
 
-## TinkerPatch补丁管理后台与Tinker的关系？
-[TinkerPatch平台](http://www.tinkerpatch.com) 是第三方开发基于CDN分发的补丁管理后台。它提供了补丁后台托管，版本管理，一键傻瓜式接入等功能，让我们可以无需修改任何代码即可轻松接入Tinker。
-
-我们可以根据自己的需要选择接入，它是独立于Tinker项目之外。对于`Tencent/tinker`, 我们依然会以它的稳定性与性能作为第一要务。
-
 ## Tinker的最佳实践？
 为了使补丁的成功率更高，我们在Sample中还做了以下工作：
 
