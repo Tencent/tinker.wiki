@@ -156,7 +156,3 @@ String newTinkerId = Tinker.with(context).getTinkerLoadResultIfPresent().getNewT
 
 ## TinkeApplicationHelp相关接口
 在有些时候，你可能想在更后的时机才去`installTinker`，甚至在某些进程永远也不会去做这个动作。那样你可以通过[TinkerApplicationHelper.java](https://github.com/Tencent/tinker/blob/master/tinker-android/tinker-android-lib/src/main/java/com/tencent/tinker/lib/tinker/TinkerApplicationHelper.java)来获得一些当前加载的信息。
-
-基本所有的信息都可以在这里获得，但是由于这里是直接读取结果intent
-
-**还有其他问题？请参考[Tinker 常见问题](https://github.com/Tencent/tinker/wiki/Tinker-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)!**
