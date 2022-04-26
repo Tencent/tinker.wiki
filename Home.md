@@ -45,6 +45,9 @@ Tinker是微信官方的Android热补丁解决方案，它支持动态下发代�
 4. 不支持部分三星android-21机型，加载补丁时会主动抛出`"TinkerRuntimeException:checkDexInstall failed"`；
 5. 对于资源替换，不支持修改remoteView。例如transition动画，notification icon以及桌面图标。
 
+## Tinker 获取的信息
+Tinker 在运行时只获取必要的信息以保证补丁的合成和加载流程能在不同厂商、操作系统版本的设备上正常执行，这些信息的获取不涉及系统敏感权限和。同时 Tinker 不含上报逻辑，即不会上报获取到的信息。有关 Tinker 获取信息的类型及用途，请查看 [Tinker SDK 个人信息保护规则](https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/huoarEhtzhI0UMTT) 了解详情。
+
 ## 如何使用Tinker
 Tinker为了实现“高可用”的目标，在接入成本上做了妥协。热补丁并不简单，在使用之前请务必先仔细阅读以下文档：
 
